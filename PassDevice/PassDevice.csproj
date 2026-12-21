@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>PassDevice</AssemblyName>
+    <RootNamespace>PassDevice</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <GameDir>D:\SteamLibrary\steamapps\common\Casualties Unknown</GameDir>
+    <DataDir>$(GameDir)\CasualtiesUnknown_Data</DataDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx"          HintPath="$(GameDir)\BepInEx\core\BepInEx.dll"      Private="false" />
+    <Reference Include="0Harmony"         HintPath="$(GameDir)\BepInEx\core\0Harmony.dll"     Private="false" />
+    <Reference Include="Assembly-CSharp"  HintPath="$(DataDir)\Managed\Assembly-CSharp.dll"   Private="false" />
+    <Reference Include="UnityEngine"      HintPath="$(DataDir)\Managed\UnityEngine.dll"       Private="false" />
+    <Reference Include="UnityEngine.CoreModule"    HintPath="$(DataDir)\Managed\UnityEngine.CoreModule.dll"    Private="false" />
+    <Reference Include="UnityEngine.Physics2DModule" HintPath="$(DataDir)\Managed\UnityEngine.Physics2DModule.dll" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime" HintPath="$(DataDir)\Managed\Unity.RenderPipelines.Universal.Runtime.dll" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Core.Runtime" HintPath="$(DataDir)\Managed\Unity.RenderPipelines.Core.Runtime.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json"  HintPath="$(DataDir)\Managed\Newtonsoft.Json.dll"  Private="false" />
+    <Reference Include="UnityEngine.AudioModule"   HintPath="$(DataDir)\Managed\UnityEngine.AudioModule.dll"   Private="false" />
+    <Reference Include="CUCoreLib"        HintPath="$(GameDir)\BepInEx\plugins\CUCoreLib.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Images\*.png" />
+    <EmbeddedResource Include="Audio\*.wav" />
+    <EmbeddedResource Include="Audio\*.ogg" />
+    <EmbeddedResource Include="Audio\*.mp3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="Exists('$(GameDir)\BepInEx\plugins')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\BepInEx\plugins\PassDevice" />
+    <Message Importance="high" Text="PassDevice.dll copied to $(GameDir)\BepInEx\plugins\PassDevice" />
+  </Target>
+
+</Project>
